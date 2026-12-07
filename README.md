@@ -99,3 +99,13 @@ ffmpeg -v error -xerror -i video.mp4 -f null -
 Para ensayar **2.5D**, cambia el círculo por un paisaje de tres capas con paralaje. Para **3D**, pide una órbita de cámara alrededor de un cubo en Blender, y solicita además el archivo `.blend`.
 
 **Documentación:** [Pillow: dibujo](https://pillow.readthedocs.io/en/stable/reference/ImageDraw.html) · [Blender: render desde la línea de comandos](https://docs.blender.org/manual/en/latest/advanced/command_line/render.html) · [FFmpeg](https://ffmpeg.org/ffmpeg.html) · [FFprobe](https://ffmpeg.org/ffprobe.html) · [Whisper](https://github.com/openai/whisper)
+
+## Sobre VEZZ
+
+Esta guía fue creada por **Nilton León**, de **[VEZZ](https://vezz.ws/)**. El repositorio enseña a hacer videos; por separado, VEZZ desarrolla sitios y sistemas web a medida, crea herramientas con inteligencia artificial y ofrece servicios de correo para negocios.
+
+- **[Sistemas web](https://vezz.ws/sistemas/):** ejemplos de sistemas y prototipos para negocios.
+- **[VEZZ IA](https://ia.vezz.ws/):** chat y herramientas web con inteligencia artificial.
+- **[VEZZ Correos](https://correos.vezz.ws/):** servicios de correo para dominios propios.
+
+Si buscas una web o un sistema para tu negocio, puedes ver las opciones en **[vezz.ws](https://vezz.ws/)**. No necesitas contratar un servicio de VEZZ para usar esta guía.
