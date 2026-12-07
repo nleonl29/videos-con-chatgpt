@@ -2,6 +2,32 @@
 
 Guía independiente en español para producir un video corto original con ChatGPT y herramientas de render. Empieza con una idea y termina con un MP4 revisado. No necesitas una API propia para probar la ruta sin narración.
 
+## Haz tu primer reel con ChatGPT
+
+**Dos rebotes** es un ejemplo original de 8 segundos, sin audio y sin imágenes de terceros. El círculo rebota dos veces y una flecha marca el segundo contacto. Se exportó a 1080 × 1920, 30 fps, en MP4.
+
+[![Vista previa: círculo verde y flecha en el segundo contacto](ejemplos/portada.jpg)](ejemplos/dos-rebotes.mp4)
+
+**[Descarga el MP4](https://github.com/nleonl29/videos-con-chatgpt/raw/refs/heads/main/ejemplos/dos-rebotes.mp4)** · [Ver el código de ejemplo](ejemplos/dos-rebotes.py)
+
+1. **Pide el video en ChatGPT.** Copia el [prompt de ejemplo](#prompt-para-copiar-en-chatgpt). Si tu sesión puede ejecutar Python y FFmpeg, pídele el MP4, no solo instrucciones.
+2. **Si prefieres reproducir esta demo exacta**, descarga [el script](ejemplos/dos-rebotes.py), abre la terminal en esa carpeta y ejecuta:
+   ```bash
+   python -m pip install "Pillow>=10.1"
+   python dos-rebotes.py
+   ```
+   Requiere Python 3 y FFmpeg con `libx264`. En Windows puedes usar `py` en lugar de `python` si corresponde. El script no sobrescribe un MP4 existente: cambia el destino con `--salida otra-prueba.mp4`.
+3. **Elige la versión.** Sin voz, usa el MP4 tal cual. Con voz, guarda en `guion.txt`: «La pelota rebota. Fíjate en el segundo contacto: la flecha marca dónde toca el suelo». Sigue [la receta de voz de Alex](#narración-con-microsoft-edge-tts) y usa `dos-rebotes.mp4` como entrada. Mide la locución y ajusta el texto o los tiempos si no cabe; sincroniza «segundo contacto» con la flecha a los 4,5 segundos.
+
+### Si algo falla
+
+| Lo que pasa | Cómo seguir |
+| --- | --- |
+| ChatGPT solo devuelve texto o código. | Usa una sesión con capacidad de ejecutar y adjuntar archivos, o ejecuta el script en tu equipo. |
+| `ffmpeg` no se reconoce o falta `libx264`. | Instala una distribución de FFmpeg con ese codificador; comprueba `ffmpeg -version` y `ffmpeg -encoders` en una terminal nueva. |
+| Falta Blender. | La demo no lo necesita. Termina primero en 2D y ensaya 3D cuando puedas abrir y renderizar una escena de prueba. |
+| Edge TTS no genera audio. | Revisa la conexión y `edge-tts --list-voices`. Si no está disponible, graba tu voz o usa la demo muda. |
+
 ## Qué se ha probado
 
 | Entorno | Resultado observado | Qué revisar antes de empezar |
