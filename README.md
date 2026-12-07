@@ -1,6 +1,6 @@
 # Videos con ChatGPT
 
-Guía independiente en español para producir un video corto original con ChatGPT y herramientas de render. Empieza con una idea y termina con un MP4 revisado. No necesitas una API propia para probar la ruta sin narración.
+Guía en español para crear reels con ChatGPT, Python, FFmpeg y Blender. Empieza con una idea y termina con un MP4 revisado. No necesitas una API propia para probar la ruta sin narración.
 
 ## Haz tu primer reel con ChatGPT
 
@@ -27,6 +27,29 @@ Guía independiente en español para producir un video corto original con ChatGP
 | `ffmpeg` no se reconoce o falta `libx264`. | Instala una distribución de FFmpeg con ese codificador; comprueba `ffmpeg -version` y `ffmpeg -encoders` en una terminal nueva. |
 | Falta Blender. | La demo no lo necesita. Termina primero en 2D y ensaya 3D cuando puedas abrir y renderizar una escena de prueba. |
 | Edge TTS no genera audio. | Revisa la conexión y `edge-tts --list-voices`. Si no está disponible, graba tu voz o usa la demo muda. |
+
+## Tu primer plano 3D con Blender
+
+**Órbita 3D** es un plano original de 8 segundos: un cubo turquesa sobre un pedestal, tres luces y una cámara que arranca y frena suavemente. No necesita modelos externos, cuentas ni GPU.
+
+[![Cubo turquesa iluminado sobre un pedestal](ejemplos/3d/portada.jpg)](ejemplos/3d/orbita-3d.mp4)
+
+**[Descargar MP4](https://github.com/nleonl29/videos-con-chatgpt/raw/refs/heads/main/ejemplos/3d/orbita-3d.mp4)** · **[Descargar escena editable .blend](https://github.com/nleonl29/videos-con-chatgpt/raw/refs/heads/main/ejemplos/3d/orbita-3d.blend)** · [Ver el script que genera la escena](ejemplos/3d/crear-orbita.py)
+
+1. **Abre la escena** en Blender 4.3.2 o una versión compatible. En la línea de tiempo hay dos claves: fotograma 1 (arranque) y 240 (llegada). La interpolación Bézier suaviza el movimiento.
+2. **Haz tu propia versión.** Cambia el color del cubo o apaga una luz por vez para ver qué hace: la principal da forma, el relleno abre las sombras y el contraluz separa el objeto del fondo.
+3. **Comprueba antes de renderizar todo.** Prueba los cuadros 1, 120 y 240. La escena está preparada para Cycles por CPU; sube la resolución o las muestras solo después de comprobar el tiempo y la calidad.
+4. **Exporta a MP4.** Desde la carpeta del archivo, si tienes Blender y FFmpeg en la terminal:
+
+   ```bash
+   blender -b orbita-3d.blend -o //frames/ -a
+   ffmpeg -framerate 30 -start_number 1 -i frames/%04d.png \
+     -vf "crop=252:448:9:26,hqdn3d=6:5:6:5,gblur=sigma=0.45,scale=1080:1920:flags=bicubic,setsar=1" \
+     -an -c:v libx264 -pix_fmt yuv420p -preset fast -b:v 280k \
+     -maxrate 310k -bufsize 400k -movflags +faststart orbita-3d.mp4
+   ```
+
+La demo se renderizó a 270 × 480 para aligerar el cálculo y se exportó a 1080 × 1920, a 30 FPS. No es un render nativo a 1080p. Puedes subir el porcentaje de resolución en Blender para un plano final más detallado.
 
 ## Qué se ha probado
 
