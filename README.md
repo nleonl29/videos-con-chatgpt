@@ -39,7 +39,7 @@ Guía en español para crear reels con ChatGPT, Python, FFmpeg y Blender. Empiez
 1. **Abre la escena** en Blender 4.3.2 o una versión compatible. En la línea de tiempo hay dos claves: fotograma 1 (arranque) y 240 (llegada). La interpolación Bézier suaviza el movimiento.
 2. **Haz tu propia versión.** Cambia el color del cubo o apaga una luz por vez para ver qué hace: la principal da forma, el relleno abre las sombras y el contraluz separa el objeto del fondo.
 3. **Comprueba antes de renderizar todo.** Prueba los cuadros 1, 120 y 240. La escena está preparada para Cycles por CPU; sube la resolución o las muestras solo después de comprobar el tiempo y la calidad.
-4. **Exporta a MP4.** Desde la carpeta del archivo, si tienes Blender y FFmpeg en la terminal:
+4. **Exporta a MP4.** Desde la carpeta del archivo, si tienes Blender y FFmpeg en la terminal. El recorte fijo del comando está pensado **solo para los fotogramas originales de 270 × 480**:
 
    ```bash
    blender -b orbita-3d.blend -o //frames/ -a
@@ -49,7 +49,7 @@ Guía en español para crear reels con ChatGPT, Python, FFmpeg y Blender. Empiez
      -maxrate 310k -bufsize 400k -movflags +faststart orbita-3d.mp4
    ```
 
-La demo se renderizó a 270 × 480 para aligerar el cálculo y se exportó a 1080 × 1920, a 30 FPS. No es un render nativo a 1080p. Puedes subir el porcentaje de resolución en Blender para un plano final más detallado.
+La demo se renderizó a 270 × 480 para aligerar el cálculo y se exportó a 1080 × 1920, a 30 FPS. No es un render nativo a 1080p. Puedes subir el porcentaje de resolución en Blender para un plano final más detallado. Si cambias la resolución, vuelve a renderizar la secuencia y utiliza el [comando sin recorte fijo](#comandos-m%C3%ADnimos), que conserva el encuadre y añade bandas solo si la proporción no coincide. No reutilices `crop=252:448:9:26` con otra resolución.
 
 ## Qué se ha probado
 
