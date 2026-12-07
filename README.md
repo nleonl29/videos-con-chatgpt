@@ -20,7 +20,28 @@ El nombre del entorno no garantiza las mismas herramientas en todas las sesiones
 | **2.5D: capas con profundidad aparente** | Python + Pillow/NumPy para componer capas; FFmpeg para montar. | Separa un paisaje en fondo, plano medio y primer plano. Desplaza las capas a velocidades distintas. Es paralaje, no geometría 3D. |
 | **3D: objetos, luces y cámara** | Blender para geometría, materiales, luces y animación; FFmpeg para montar. | Modela un cubo y haz orbitar la cámara con arranque y frenado suaves. Prueba un fotograma y dos segundos antes de renderizar todo; empieza con una resolución de prueba y un motor compatible con el equipo. |
 
-**Narración opcional.** Usa una grabación propia o un servicio de texto a voz autorizado. Se probó Microsoft Edge TTS como servicio en línea: envía solo el texto necesario y no presupongas que estará disponible. Whisper local se usó para cotejar la narración, no para generarla. Para una primera prueba, omite voz y música; así puedes comprobar el render sin depender de servicios externos.
+## Narración con Microsoft Edge TTS
+
+La voz principal que probamos para narración en español de Perú es **Alex** (`es-PE-AlexNeural`). Un punto de partida probado es `+4%` de velocidad. Para una segunda voz peruana, prueba **Camila** (`es-PE-CamilaNeural`). Escucha una muestra antes de generar todo el guion.
+
+[`edge-tts`](https://github.com/rany2/edge-tts) es un cliente de terceros para el servicio de voz en línea de Microsoft Edge, no el SDK de Azure Speech. Necesita conexión y envía el texto a Microsoft. Comprueba las voces disponibles en tu sesión y usa solo texto que puedas compartir con el servicio. Los identificadores también aparecen en el [catálogo de voces de Microsoft](https://learn.microsoft.com/es-es/azure/ai-services/speech-service/language-support#text-to-speech).
+
+Guarda el texto en `guion.txt` (UTF-8) y ejecuta:
+
+```bash
+python -m pip install edge-tts
+edge-tts --list-voices
+edge-tts --voice es-PE-AlexNeural --rate=+4% --file guion.txt --write-media narracion.mp3
+```
+
+Para añadir la narración a un MP4 sin audio, ajusta antes la duración de los planos a la locución. El siguiente comando conserva la imagen y codifica la voz en AAC:
+
+```bash
+ffmpeg -i video.mp4 -i narracion.mp3 -map 0:v:0 -map 1:a:0 \
+  -c:v copy -c:a aac -b:a 128k -movflags +faststart video-con-voz.mp4
+```
+
+Revisa pronunciación, pausas y que la última frase coincida con el cierre. Whisper local puede ayudar a cotejar la narración, pero no genera la voz. Si Edge TTS no está disponible, usa una grabación propia; para una prueba de imagen, también puedes exportar sin audio.
 
 ## Del guion al MP4
 
