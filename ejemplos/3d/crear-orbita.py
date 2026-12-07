@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Nilton León
+# SPDX-License-Identifier: MIT
+# Texto de la licencia: ../LICENSE-MIT.txt
 """Genera una escena original y editable. Ejecutar con Blender en segundo plano."""
 import math
 import sys

@@ -132,3 +132,9 @@ Esta guía fue creada por **Nilton León**, de **[VEZZ](https://vezz.ws/)**. El 
 - **[VEZZ Correos](https://correos.vezz.ws/):** servicios de correo para dominios propios.
 
 Si buscas una web o un sistema para tu negocio, puedes ver las opciones en **[vezz.ws](https://vezz.ws/)**. No necesitas contratar un servicio de VEZZ para usar esta guía.
+
+## Licencia
+
+La [licencia MIT](ejemplos/LICENSE-MIT.txt) se aplica **solo a los scripts Python de los ejemplos**: [dos-rebotes.py](ejemplos/dos-rebotes.py) y [crear-orbita.py](ejemplos/3d/crear-orbita.py). Puedes usarlos, adaptarlos y redistribuirlos, incluso con fines comerciales, si conservas el aviso de copyright y de licencia.
+
+El texto de la guía, los MP4, las portadas, el archivo `.blend` y las marcas **no están cubiertos por MIT**. Que estos materiales puedan verse o descargarse no concede una licencia adicional para reutilizarlos o republicarlos.

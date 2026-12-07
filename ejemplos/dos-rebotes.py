@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Nilton León
+# SPDX-License-Identifier: MIT
+# Texto de la licencia: LICENSE-MIT.txt
 """Demo original: dos rebotes en 8 s. Requiere Pillow y FFmpeg."""
 import argparse
 from pathlib import Path
