@@ -133,6 +133,8 @@ Esta guía fue creada por **Nilton León**, de **[VEZZ](https://vezz.ws/)**. El 
 
 Si buscas una web o un sistema para tu negocio, puedes ver las opciones en **[vezz.ws](https://vezz.ws/)**. No necesitas contratar un servicio de VEZZ para usar esta guía.
 
+También puedes explorar el [directorio público de Central](https://central.vezz.ws/), que reúne sitios, herramientas, demos y prototipos de VEZZ y LunaWebNet.
+
 ## Licencia
 
 La [licencia MIT](ejemplos/LICENSE-MIT.txt) se aplica **solo a los scripts Python de los ejemplos**: [dos-rebotes.py](ejemplos/dos-rebotes.py) y [crear-orbita.py](ejemplos/3d/crear-orbita.py). Puedes usarlos, adaptarlos y redistribuirlos, incluso con fines comerciales, si conservas el aviso de copyright y de licencia.
